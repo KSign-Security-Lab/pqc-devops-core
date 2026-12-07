@@ -3,18 +3,20 @@
 ![PQC DevOps Transition Core](./assets/banner.en.svg)
 
 <p align="center">
-  <a href="https://github.com/KSign-Security-Lab/pqc-devops-core/issues"><img alt="Status: prototype planning" src="https://img.shields.io/badge/status-prototypes%20planned-10b7a0?style=flat-square"></a>
+  <a href="./CHANGELOG.md"><img alt="Status: SDK prototype 0.2.0" src="https://img.shields.io/badge/status-SDK%20prototype%200.2.0-10b7a0?style=flat-square"></a>
+  <a href="https://github.com/KSign-Security-Lab/pqc-devops-core/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/KSign-Security-Lab/pqc-devops-core/actions/workflows/ci.yml/badge.svg"></a>
   <a href="https://github.com/KSign-Security-Lab/pqc-devops-guide"><img alt="Companion repository: Guide" src="https://img.shields.io/badge/companion-Guide-9b7ff9?style=flat-square"></a>
   <a href="./LICENSE"><img alt="License: Apache 2.0" src="https://img.shields.io/badge/license-Apache--2.0-64748b?style=flat-square"></a>
 </p>
 
-**The planned implementation layer for DevOps-driven post-quantum cryptography (PQC) transition.** It brings together a Crypto-Agility SDK, legacy-to-SDC API mapping templates, reusable C/Java snippets, and a PIU knowledge base.
+**The implementation layer for DevOps-driven post-quantum cryptography (PQC) transition.** It brings together a Crypto-Agility SDK, legacy-to-SDC API mapping templates, reusable C/Java snippets, and a PIU knowledge base.
 
-> **Project stage:** Initial implementation work is tracked in issues. A first **C prototype of the Crypto-Agility SDK** is available (see [below](#crypto-agility-sdk-c--prototype)); other components are still planned and there are no published packages yet.
+> **Project stage:** The **Crypto-Agility SDK** has a working C prototype, `libsdc` 0.2.0 (see [below](#crypto-agility-sdk-c--prototype) and the [changelog](./CHANGELOG.md)). The other components are still planned. There are no tagged releases or published packages yet, and the API may change before 1.0.
 
 <p align="center">
   <a href="#target-architecture">Architecture</a> ·
-  <a href="#planned-components">Components</a> ·
+  <a href="#components">Components</a> ·
+  <a href="#crypto-agility-sdk-c--prototype">SDK</a> ·
   <a href="#implementation-principles">Principles</a> ·
   <a href="https://github.com/KSign-Security-Lab/pqc-devops-core/issues">Roadmap ↗</a>
 </p>
@@ -29,29 +31,29 @@ The **[Guide repository](https://github.com/KSign-Security-Lab/pqc-devops-guide)
 
 ![Planned data flow from legacy crypto calls to mapping rules, SDC API and cryptographic providers, supported by PIU data and snippets](./assets/architecture.en.svg)
 
-*Target component flow. The diagram describes intended responsibilities; it does not assert that these modules already exist.*
+*Target component flow. The diagram describes intended responsibilities; only the SDC API and provider layer exist today, as the C SDK prototype.*
 
 ### Transition path
 
-1. **Detect and map** legacy cryptographic API calls using versioned YAML/JSON transition rules.
-2. **Use a standardized API boundary** to separate application code from specific cryptographic implementations.
-3. **Bind cryptographic providers** through the proposed Crypto-Agility SDK without hardwiring an algorithm to business logic.
-4. **Evaluate resource constraints** using PIU profiles, implementation metadata, and reusable C/Java snippets.
+1. **Detect and map** legacy cryptographic API calls using versioned YAML/JSON transition rules. *(planned)*
+2. **Use a standardized API boundary** to separate application code from specific cryptographic implementations. *(prototype: `sdc.h`)*
+3. **Bind cryptographic providers** through the Crypto-Agility SDK without hardwiring an algorithm to business logic. *(prototype: runtime provider registry)*
+4. **Evaluate resource constraints** using PIU profiles, implementation metadata, and reusable C/Java snippets. *(planned)*
 
-## Planned components
+## Components
 
-| Component | Responsibilities | Issue |
-|:--|:--|:--|
-| **Transition Templates** | YAML/JSON rules for detecting legacy calls and mapping them to standardized SDC APIs | [#3](https://github.com/KSign-Security-Lab/pqc-devops-core/issues/3) |
-| **PQC Snippet Library** | Reusable C/Java examples, Worst Condition Resource Reservation (WCRR), hardware-aware allocation strategies | [#4](https://github.com/KSign-Security-Lab/pqc-devops-core/issues/4) |
-| **Crypto-Agility SDK** | Algorithm-neutral access, dynamic library binding, and resource-availability checks | [#5](https://github.com/KSign-Security-Lab/pqc-devops-core/issues/5) |
-| **PIU Knowledge Base** | Single Source of Truth (SSOT) for PIU metadata, algorithms, hardware profiles, thresholds, and verification data | [#7](https://github.com/KSign-Security-Lab/pqc-devops-core/issues/7) |
+| Component | Responsibilities | Status | Issue |
+|:--|:--|:--|:--|
+| **Crypto-Agility SDK** | Algorithm-neutral access, provider binding, and resource-availability checks | **C prototype 0.2.0**: algorithm-neutral API and runtime provider selection. Resource-availability checks not yet implemented | [#5](https://github.com/KSign-Security-Lab/pqc-devops-core/issues/5) |
+| **Transition Templates** | YAML/JSON rules for detecting legacy calls and mapping them to standardized SDC APIs | Planned | [#3](https://github.com/KSign-Security-Lab/pqc-devops-core/issues/3) |
+| **PQC Snippet Library** | Reusable C/Java examples, Worst Condition Resource Reservation (WCRR), hardware-aware allocation strategies | Planned | [#4](https://github.com/KSign-Security-Lab/pqc-devops-core/issues/4) |
+| **PIU Knowledge Base** | Single Source of Truth (SSOT) for PIU metadata, algorithms, hardware profiles, thresholds, and verification data | Planned | [#7](https://github.com/KSign-Security-Lab/pqc-devops-core/issues/7) |
 
-These are **planned deliverables**. Individual issues remain the source of truth for the precise scope and acceptance criteria.
+Individual issues remain the source of truth for the precise scope and acceptance criteria.
 
 ## Crypto-Agility SDK (C) — prototype
 
-`libsdc` exposes **one C API** (`include/sdc/sdc.h`) for AEAD, hashing, HKDF, signatures and KEMs. Application code names an *algorithm*; a provider registry decides which library performs it.
+`libsdc` exposes **one C API** (`include/sdc/sdc.h`) for AEAD, hashing, MACs, HKDF, PBKDF2, signatures, KEMs and key exchange. Application code names an *algorithm*; a provider registry decides which library performs each operation.
 
 | Algorithm | OpenSSL 3 | Nettle | libgcrypt | liboqs |
 |:--|:-:|:-:|:-:|:-:|
@@ -63,19 +65,32 @@ These are **planned deliverables**. Individual issues remain the source of truth
 | Ed25519, ECDSA-P256-SHA256, X25519 | ✓ | ✓ | ✓ | |
 | ML-KEM-512/768/1024, ML-DSA-44/65/87 | | | | ✓ |
 
-¹ Composed by the SDK core from algorithms the providers do offer; `sdc_ctx_provider_for()` reports `"core"`. The experimental hybrid KEM **X25519-ML-KEM-768** is built the same way from X25519 and ML-KEM-768, so it works with any provider combination that has both.
+¹ Composed by the SDK core from algorithms the providers do offer; `sdc_ctx_provider_for()` reports `"core"`. The experimental hybrid KEM **X25519-ML-KEM-768** is built the same way from X25519, ML-KEM-768 and SHA3-256, so it works with any provider combination that has all three.
 
-**Build and test** (needs CMake ≥ 3.16, OpenSSL ≥ 3.0, Nettle/Hogweed + GMP, libgcrypt dev packages; liboqs is fetched automatically unless installed):
+### Build and test
+
+Requirements: CMake ≥ 3.16, a C compiler, pkg-config, and development packages for OpenSSL ≥ 3.0, Nettle/Hogweed ≥ 3.6 + GMP, and libgcrypt ≥ 1.8. liboqs is used if installed; otherwise version 0.12.0 is downloaded and built automatically. On Ubuntu 22.04 (the CI platform):
 
 ```bash
+sudo apt-get install -y cmake libssl-dev nettle-dev libgmp-dev libgcrypt20-dev
 cmake -S . -B build
 cmake --build build -j
 ctest --test-dir build --output-on-failure
 ```
 
-Disable a backend with `-DSDC_WITH_OPENSSL|NETTLE|GCRYPT|LIBOQS=OFF`; build with sanitizers via `-DSDC_SANITIZE=ON`.
+| CMake option | Default | Effect |
+|:--|:-:|:--|
+| `SDC_WITH_OPENSSL` / `SDC_WITH_NETTLE` / `SDC_WITH_GCRYPT` / `SDC_WITH_LIBOQS` | `ON` | Build that provider |
+| `SDC_FETCH_LIBOQS` | `ON` | Download liboqs if it is not installed |
+| `SDC_BUILD_EXAMPLES` | `ON` | Build the example programs |
+| `SDC_SANITIZE` | `OFF` | Build with ASan + UBSan |
+| `SDC_WERROR` | `OFF` | Treat warnings as errors (CI uses `ON`) |
 
-**Use**
+The test suite covers known-answer vectors, cross-provider interoperability, encodings, the hybrid KEM and the example programs. [CI](./.github/workflows/ci.yml) runs it with all providers, with sanitizers, and with each provider on its own.
+
+**Install** — `cmake --install build --prefix <dir>` installs `libsdc` (shared and static), `sdc/sdc.h` and a relocatable `sdc.pc`, so consumers can use `pkg-config --cflags --libs sdc`.
+
+### Use
 
 ```c
 #include <sdc/sdc.h>
@@ -91,15 +106,27 @@ printf("served by %s\n", sdc_ctx_provider_for(ctx, SDC_ALG_AES_256_GCM));
 sdc_ctx_free(ctx);
 ```
 
-More: [API overview](./docs/API.md) · [Adding a provider](./docs/ADDING_A_PROVIDER.md) · [Example programs](./examples/README.md) (file encryption, sealing to a public key, signing, key exchange, benchmarks).
-
 Switch the backend without recompiling: `SDC_PROVIDER=gcrypt ./build/examples/sdc_demo`. Keys and signatures use canonical encodings (documented in `sdc.h`), so a key generated by one provider works with another — the cross-provider test (`tests/test_interop.c`) checks this.
+
+More: [API overview](./docs/API.md) · [Adding a provider](./docs/ADDING_A_PROVIDER.md) · [File formats](./docs/FILE_FORMATS.md) · [Example programs](./examples/README.md) (provider listing, hashing, file encryption, sealing to a public key, signing, key exchange, benchmarks).
+
+### Repository layout
+
+```text
+include/sdc/sdc.h    public API
+src/core/            algorithm table, provider registry, encodings, hybrid KEM
+src/providers/       OpenSSL, Nettle, libgcrypt and liboqs backends
+tests/               KAT, API, interop, encoding, hybrid and example smoke tests
+examples/            command-line example programs
+docs/                API overview, provider guide, file formats
+cmake/               liboqs fetch, pkg-config template
+```
 
 ## Implementation principles
 
-| Principle | Planned design direction |
+| Principle | Design direction |
 |:--|:--|
-| **Algorithm neutrality** | Keep application-facing interfaces distinct from crypto-provider selection. |
+| **Algorithm neutrality** | Keep application-facing interfaces distinct from crypto-provider selection. *Applied in the SDK prototype.* |
 | **Controlled migration** | Express call-detection and mapping decisions as reviewable YAML/JSON rules. |
 | **Resource awareness** | Evaluate the `A + B ≤ C` safety condition proposed for the SDK; variable definitions and enforcement behavior remain to be specified. |
 | **Hardware-aware reuse** | Connect C/Java snippets and PIU profiling data to resource allocation and verification decisions. |
@@ -107,21 +134,19 @@ Switch the backend without recompiling: `SDC_PROVIDER=gcrypt ./build/examples/sd
 
 ## Get involved
 
-**Browse the scaffold**
-
 ```bash
 git clone https://github.com/KSign-Security-Lab/pqc-devops-core.git
 cd pqc-devops-core
 ```
 
-To build the SDK prototype, see [Crypto-Agility SDK (C)](#crypto-agility-sdk-c--prototype). Other work starts from the **[implementation issue tracker](https://github.com/KSign-Security-Lab/pqc-devops-core/issues)**.
+To build the SDK prototype, see [Build and test](#build-and-test). To add a crypto library backend, follow [Adding a provider](./docs/ADDING_A_PROVIDER.md). Other work starts from the **[implementation issue tracker](https://github.com/KSign-Security-Lab/pqc-devops-core/issues)**.
 
 **Development loop**
 
 1. Read the related [Guide specification issue](https://github.com/KSign-Security-Lab/pqc-devops-guide/issues).
 2. Select a [Core implementation issue](https://github.com/KSign-Security-Lab/pqc-devops-core/issues) and describe the proposed API/data boundary.
-3. Add implementation, tests, and resource measurements as the component becomes available.
-4. Open a pull request linking the requirement and the corresponding verification evidence.
+3. Branch from `develop` and add implementation, tests, and resource measurements as the component becomes available.
+4. Open a pull request linking the requirement and the corresponding verification evidence; CI must pass.
 
 ## Related resources
 
@@ -131,4 +156,3 @@ To build the SDK prototype, see [Crypto-Agility SDK (C)](#crypto-agility-sdk-c--
 ---
 
 <sub>Maintained by **KSign Security Lab** · Licensed under <a href="./LICENSE">Apache License 2.0</a>.</sub>
-
