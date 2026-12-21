@@ -153,6 +153,12 @@ To build the SDK prototype, see [Build and test](#build-and-test). To add a cryp
 - **[PQC DevOps Guide](https://github.com/KSign-Security-Lab/pqc-devops-guide)** — specifications, architecture, CI integration, and governance.
 - **[NIST PQC project](https://csrc.nist.gov/projects/post-quantum-cryptography/)** — external standards context, **not** an implementation conformance claim.
 
+## Acknowledgement
+
+This work was supported by Institute of Information & communications Technology Planning & Evaluation (IITP) grant funded by the Korea government (MSIT) (No. RS-2026-25528270, DevOps-based Post Quantum Cryptography Switching Automation Technology and Open Platform Technology).
+
+본 연구성과는 과학기술정보통신부・정보통신기획평가원의 '범국가양자내성암호전환핵심기술개발' 사업(No. RS-2026-25528270, DevOps 기반 양자내성암호 전환 자동화 기술 및 오픈플랫폼 개발)으로 수행한 결과입니다.
+
 ---
 
 <sub>Maintained by **KSign Security Lab** · Licensed under <a href="./LICENSE">Apache License 2.0</a>.</sub>
