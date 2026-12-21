@@ -153,6 +153,12 @@ SDK 프로토타입 빌드 방법은 [빌드 및 테스트](#빌드-및-테스�
 - **[PQC DevOps Guide](https://github.com/KSign-Security-Lab/pqc-devops-guide)** — 설계 명세, 아키텍처, CI 연동, 거버넌스.
 - **[NIST PQC 프로젝트](https://csrc.nist.gov/projects/post-quantum-cryptography/)** — 외부 표준 참고 자료이며, 구현의 표준 준수·인증을 의미하지 않습니다.
 
+## Acknowledgement
+
+This work was supported by Institute of Information & communications Technology Planning & Evaluation (IITP) grant funded by the Korea government (MSIT) (No. RS-2026-25528270, DevOps-based Post Quantum Cryptography Switching Automation Technology and Open Platform Technology).
+
+본 연구성과는 과학기술정보통신부・정보통신기획평가원의 '범국가양자내성암호전환핵심기술개발' 사업(No. RS-2026-25528270, DevOps 기반 양자내성암호 전환 자동화 기술 및 오픈플랫폼 개발)으로 수행한 결과입니다.
+
 ---
 
 <sub>**KSign Security Lab** · <a href="./LICENSE">Apache License 2.0</a></sub>
